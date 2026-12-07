@@ -1,0 +1,51 @@
+[
+  {
+    "tier": "一级核心关键词",
+    "intent": "导航与综合决策",
+    "keywords": ["2027梯子推荐", "机场推荐", "机场排行榜", "机场评测", "靠谱机场", "稳定机场", "性价比机场", "科学上网"],
+    "targetUrl": "/",
+    "cluster": "首页与总榜"
+  },
+  {
+    "tier": "二级商业关键词",
+    "intent": "价格筛选与转化",
+    "keywords": ["便宜机场", "低价机场", "8元月付机场", "15元机场", "月付机场推荐", "机场优惠码", "机场价格对比"],
+    "targetUrl": "/ranking/cheap",
+    "cluster": "高性价比专题"
+  },
+  {
+    "tier": "三级品牌词",
+    "intent": "精准品牌查询与注册",
+    "keywords": ["闪电鼠评测", "闪电鼠官网", "闪电鼠优惠码 sd88", "大佬云", "环球梯", "云界线", "榴莲云", "神行加速", "极连云"],
+    "targetUrl": "/brands/shandianshu",
+    "cluster": "品牌深度档案"
+  },
+  {
+    "tier": "线路与协议词",
+    "intent": "技术选型与性能对比",
+    "keywords": ["IEPL机场", "IPLC专线机场", "VLESS机场", "内网专线梯子", "IEPL和IPLC区别", "BGP中转对比"],
+    "targetUrl": "/tech/lines-and-protocols",
+    "cluster": "线路协议百科"
+  },
+  {
+    "tier": "场景与AI流媒体词",
+    "intent": "垂直场景解决",
+    "keywords": ["ChatGPT机场", "Claude节点", "Gemini科学上网", "Netflix解锁机场", "TikTok网络", "AI办公梯子"],
+    "targetUrl": "/guides/ai-streaming",
+    "cluster": "AI与流媒体指南"
+  },
+  {
+    "tier": "客户端与教程词",
+    "intent": "上手配置与排障",
+    "keywords": ["Clash Verge Rev教程", "Shadowrocket配置", "v2rayNG订阅", "机场订阅失败", "TUN模式设置", "VLESS客户端"],
+    "targetUrl": "/clients/",
+    "cluster": "客户端与教程库"
+  },
+  {
+    "tier": "风险与避坑词",
+    "intent": "风控与替代决策",
+    "keywords": ["机场跑路预警", "机场避坑", "虚假测速识别", "一元机场风险", "月付防跑路", "VPN和机场区别"],
+    "targetUrl": "/risks/",
+    "cluster": "风险情报中心"
+  }
+]

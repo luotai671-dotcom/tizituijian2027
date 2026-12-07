@@ -1,0 +1,76 @@
+{
+  "lines": [
+    {
+      "id": "iepl",
+      "name": "IEPL (国际以太网专线)",
+      "fullName": "International Ethernet Private Line",
+      "layer": "二层内网传输 / 不过公网审查壁垒",
+      "latencyFeature": "极低且晚高峰波动极小",
+      "costLevel": "中高（通常 8–30 元/月起）",
+      "summary": "通过国内入口节点接入运营商二层以太网专线直达境外落地机，不经过公网国际出口拥堵点，晚高峰抗干扰与稳定性显著优于普通公网中转。",
+      "brandsCountNote": "本站收录品牌中 闪电鼠(IEPL+内网专线)、大佬云、环球梯、云界线、榴莲云、神行加速、极连云、闪跃、光年梯、飞V、二猫云 均采用 IEPL 架构。"
+    },
+    {
+      "id": "iplc",
+      "name": "IPLC (国际专线电路)",
+      "fullName": "International Private Leased Circuit",
+      "layer": "点对点物理/SDH 专线通道",
+      "latencyFeature": "物理级低延迟、稳定性极高",
+      "costLevel": "中高（通常 15–30 元/月起）",
+      "summary": "点对点跨国专用电路，在传输路径上完全绕开公网拥塞节点。优质 IPLC 与 IEPL 在日常体验上同样属于专线梯队，具体表现取决于运营商入口质量与带宽冗余。",
+      "brandsCountNote": "本站收录品牌中 速界、灵动云、隐形人、光速云、鲲鹏加速、暮光加速、梯子云、瞬云、星岛梦、云图、浪网 标注为 IPLC 专线。"
+    },
+    {
+      "id": "bgp-transit",
+      "name": "BGP 中转 (公网智能多线中转)",
+      "fullName": "BGP Multi-line Transit",
+      "layer": "三层公网转发",
+      "latencyFeature": "日常尚可，晚高峰受公网国际出口影响",
+      "costLevel": "中低",
+      "summary": "利用国内多线 BGP 服务器接收加密流量后再经公网转发至境外落地，成本低于 IEPL/IPLC，但极端高峰期可能出现抖动。"
+    },
+    {
+      "id": "direct",
+      "name": "直连线路",
+      "fullName": "Direct Public Internet",
+      "layer": "本地直连境外 VPS",
+      "latencyFeature": "高度依赖本地宽带（如电信 CN2 GIA/移动 CMI）",
+      "costLevel": "低",
+      "summary": "无国内入口中转，直接从用户本地连接境外服务器，易受晚高峰跨网丢包与端口阻断影响，通常不建议作为主力稳定方案。"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "vless",
+      "name": "VLESS",
+      "status": "2027 主流标准",
+      "overhead": "极低（无内置冗余加密，依赖 TLS/Reality 或专线内网传输）",
+      "clientCompat": "Mihomo / Xray-core / sing-box / Shadowrocket 全线原生支持",
+      "summary": "本站收录的 23 家专线机场均已全面采用 VLESS 协议。相比早期 VMess，VLESS 取消了繁琐的时间戳校验与双重加密开销，在配合 IEPL/IPLC 专线或 TLS 传输时 CPU 占用更低、移动端更省电、握手续航更快。"
+    },
+    {
+      "id": "trojan",
+      "name": "Trojan",
+      "status": "成熟稳定",
+      "overhead": "低（标准 TLS 伪装）",
+      "clientCompat": "全平台客户端广泛支持",
+      "summary": "将代理流量伪装为标准 HTTPS(443) 流量，抗特征识别能力强，但协议演进已逐步被 VLESS + Vision/Reality 体系超越。"
+    },
+    {
+      "id": "hysteria2",
+      "name": "Hysteria 2",
+      "status": "弱网加速补充",
+      "overhead": "基于 QUIC/UDP 的暴力发包拥塞控制",
+      "clientCompat": "Mihomo / sing-box / Shadowrocket / v2rayN",
+      "summary": "在高丢包公网环境下表现优异，但在运营商 QoS 限制 UDP 的地区容易被限速，因此在 IEPL/IPLC 专线上仍以 VLESS(TCP) 为主力。"
+    },
+    {
+      "id": "shadowsocks",
+      "name": "Shadowsocks (SS / SS-2022)",
+      "status": "传统轻量",
+      "overhead": "低",
+      "clientCompat": "全平台",
+      "summary": "经典轻量协议，早期中转机场常用；但在现代专线架构下正加速向 VLESS 与 SS-2022 迭代。"
+    }
+  ]
+}
